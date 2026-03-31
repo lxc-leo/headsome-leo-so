@@ -1,0 +1,139 @@
+BL51 BANKED LINKER/LOCATER V6.22                                                        03/30/2026  20:22:13  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V6.22, INVOKED BY:
+D:\KELI5\C51\BIN\BL51.EXE .\Objects\main.obj TO .\Objects\project PRINT (.\Listings\project.m51) RAMSIZE (256)
+
+
+MEMORY MODEL: SMALL
+
+
+INPUT MODULES INCLUDED:
+  .\Objects\main.obj (MAIN)
+  D:\KELI5\C51\LIB\C51S.LIB (?C_STARTUP)
+  D:\KELI5\C51\LIB\C51S.LIB (?C_INIT)
+
+
+LINK MAP OF MODULE:  .\Objects\project (MAIN)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+            DATA    0008H     000AH     UNIT         ?DT?MAIN
+            IDATA   0012H     0001H     UNIT         ?STACK
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+            CODE    0000H     0003H     ABSOLUTE     
+                    0003H     07FDH                  *** GAP ***
+            CODE    0800H     008CH     UNIT         ?C_C51STARTUP
+            CODE    088CH     0063H     UNIT         ?PR?_NIXIE?MAIN
+            CODE    08EFH     001EH     UNIT         ?PR?_DELAY?MAIN
+            CODE    090DH     0019H     UNIT         ?PR?MAIN?MAIN
+            CODE    0926H     000DH     UNIT         ?C_INITSEG
+
+
+
+OVERLAY MAP OF MODULE:   .\Objects\project (MAIN)
+
+
+SEGMENT
+  +--> CALLED SEGMENT
+---------------------
+?C_C51STARTUP
+  +--> ?PR?MAIN?MAIN
+  +--> ?C_INITSEG
+
+?PR?MAIN?MAIN
+  +--> ?PR?_DELAY?MAIN
+
+?PR?_DELAY?MAIN
+  +--> ?PR?_NIXIE?MAIN
+
+
+
+SYMBOL TABLE OF MODULE:  .\Objects\project (MAIN)
+
+  VALUE           TYPE          NAME
+  ----------------------------------
+
+BL51 BANKED LINKER/LOCATER V6.22                                                      03/30/2026  20:22:13  PAGE 2
+
+
+  -------         MODULE        MAIN
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  C:088CH         PUBLIC        _Nixie
+  D:0080H         PUBLIC        P0
+  B:00A0H.2       PUBLIC        P2_2
+  B:00A0H.3       PUBLIC        P2_3
+  B:00A0H.4       PUBLIC        P2_4
+  C:090DH         PUBLIC        main
+  D:0008H         PUBLIC        NixieTable
+  C:08F8H         PUBLIC        _Delay
+  C:08F1H         SYMBOL        L?0030
+  -------         PROC          L?0029
+  -------         ENDPROC       L?0029
+  C:08F1H         SYMBOL        L?0030
+  -------         PROC          _DELAY
+  D:0006H         SYMBOL        xms
+  -------         DO            
+  D:0005H         SYMBOL        i
+  D:0004H         SYMBOL        j
+  -------         ENDDO         
+  C:08F8H         LINE#         225
+  C:08F8H         LINE#         226
+  C:08F8H         LINE#         228
+  C:0902H         LINE#         229
+  C:0902H         LINE#         230
+  C:0904H         LINE#         231
+  C:0906H         LINE#         233
+  C:0906H         LINE#         234
+  C:0908H         LINE#         235
+  C:090AH         LINE#         236
+  C:090CH         LINE#         237
+  -------         ENDPROC       _DELAY
+  -------         PROC          _NIXIE
+  D:0007H         SYMBOL        Location
+  D:0004H         SYMBOL        Number
+  C:088CH         LINE#         239
+  C:088CH         LINE#         240
+  C:088CH         LINE#         241
+  C:08B9H         LINE#         242
+  C:08B9H         LINE#         243
+  C:08BDH         LINE#         244
+  C:08C1H         LINE#         245
+  C:08C5H         LINE#         246
+  C:08C9H         LINE#         247
+  C:08D1H         LINE#         248
+  C:08D9H         LINE#         249
+  C:08E1H         LINE#         250
+  C:08E7H         LINE#         251
+  C:08E7H         LINE#         252
+  C:08EEH         LINE#         253
+  -------         ENDPROC       _NIXIE
+  -------         PROC          MAIN
+  C:090DH         LINE#         255
+  C:090DH         LINE#         256
+  C:090DH         LINE#         257
+  C:090DH         LINE#         258
+  C:090DH         LINE#         259
+BL51 BANKED LINKER/LOCATER V6.22                                                      03/30/2026  20:22:13  PAGE 3
+
+
+  C:0911H         LINE#         260
+  C:0914H         LINE#         261
+  C:0918H         LINE#         262
+  C:091BH         LINE#         263
+  C:0921H         LINE#         264
+  C:0924H         LINE#         265
+  -------         ENDPROC       MAIN
+  -------         ENDMOD        MAIN
+
+******************************************************************************
+* RESTRICTED VERSION WITH 0800H BYTE CODE SIZE LIMIT; USED: 00A6H BYTE ( 8%) *
+******************************************************************************
+
+Program Size: data=19.0 xdata=0 code=310
+LINK/LOCATE RUN COMPLETE.  0 WARNING(S),  0 ERROR(S)
